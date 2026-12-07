@@ -11,7 +11,7 @@ h2{font-size:13px;letter-spacing:3px;color:#888;margin:28px 0 10px;text-transfor
 .swatch.light span{color:#444;text-shadow:none}
 .badge{position:absolute;top:8px;right:8px;background:#fff;color:#333;font-family:system-ui,sans-serif;font-size:10px;padding:2px 6px;border-radius:20px}
 .note{background:#fff;border:1px solid #e5ddd9;border-radius:12px;padding:14px;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}
-.lb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50}.lb.open{display:flex}.lb .lb-color{position:absolute;inset:0}.lb .lb-info{position:relative;color:#fff;text-align:center;font-family:system-ui,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.5)}.lb .lb-info b{font-size:22px;display:block}.lb .lb-info span{font-size:15px}.lb .lb-close{position:absolute;top:18px;right:22px;color:#fff;font-size:34px;background:none;border:none;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.5)}.lb .lb-arrow{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:44px;background:none;border:none;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.5)}.lb .lb-prev{left:14px}.lb .lb-next{right:14px}.lb .lb-hint{position:absolute;bottom:22px;color:#fff;font-family:system-ui,sans-serif;font-size:12px;letter-spacing:2px;text-shadow:0 1px 4px rgba(0,0,0,.5)}</style></head><body>
+.lb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:50}.lb.open{display:flex}.lb .lb-color{position:absolute;inset:0}.lb .lb-info{position:absolute;bottom:28px;left:0;right:0;color:#fff;text-align:center;font-family:system-ui,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.5)}.lb .lb-info b{font-size:15px;font-weight:500;letter-spacing:1px;display:block}.lb .lb-info span{display:none}.lb .lb-close{position:absolute;top:18px;right:22px;color:#fff;font-size:34px;background:none;border:none;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.5)}.lb .lb-arrow{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:44px;background:none;border:none;cursor:pointer;text-shadow:0 1px 4px rgba(0,0,0,.5)}.lb .lb-prev{left:14px}.lb .lb-next{right:14px}.lb .lb-hint{display:none}</style></head><body>
 <h1>True Summer</h1>
 <p class="sub">Tap color &bull; Swipe to browse</p>
 <div id="app"></div>
@@ -51,7 +51,7 @@ document.getElementById('lbClose').onclick=hide;
 document.getElementById('lbPrev').onclick=e=>{e.stopPropagation();show(cur-1)};
 document.getElementById('lbNext').onclick=e=>{e.stopPropagation();show(cur+1)};
 lb.onclick=e=>{if(e.target.id==='lbColor') hide()};
-document.getElementById('lbHex').onclick=e=>{e.stopPropagation();navigator.clipboard&&navigator.clipboard.writeText(flat[cur][1])};
+document.getElementById('lbName').onclick=e=>{e.stopPropagation();navigator.clipboard&&navigator.clipboard.writeText(flat[cur][1])};
 let sx=null; lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true}); lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1));sx=null},{passive:true});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')hide();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
 </script></body></html>
